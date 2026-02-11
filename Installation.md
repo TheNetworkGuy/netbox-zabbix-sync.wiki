@@ -81,7 +81,7 @@ the following environment variable to the path of your CA bundle file:
 export REQUESTS_CA_BUNDLE=/path/to/your/ca-bundle.crt
 ```
 
-## Flags and troubleshooting
+# Flags and troubleshooting
 
 | Flag | Option    | Description                           |
 | ---- | --------- | ------------------------------------- |

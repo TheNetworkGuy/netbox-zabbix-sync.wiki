@@ -31,18 +31,6 @@ To run this project, you need:
 
 ---
 
-## High-Level Architecture
-
-1. The script connects to NetBox via API.
-2. It retrieves devices and/or virtual machines.
-3. It evaluates configuration rules.
-4. It connects to Zabbix via API.
-5. It creates or updates matching hosts in Zabbix.
-
-NetBox remains the **source of truth**.
-
----
-
 ## Getting Started
 
 If you just want to get it running quickly, head over to:

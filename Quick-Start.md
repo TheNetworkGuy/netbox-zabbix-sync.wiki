@@ -53,7 +53,7 @@ Before running the script, you must create **two custom fields in NetBox**.
 These fields are required for syncing to work correctly.
 
 1. Go to **Customization → Custom Fields** in NetBox.
-2. Create the two required custom fields as described in the **NetBox Preparation** section of the documentation.
+2. Create the two required custom fields as described in the **[NetBox Preparation](https://github.com/TheNetworkGuy/netbox-zabbix-sync/wiki/Netbox-preperations#required-custom-fields)** section of the documentation.
 3. Ensure the fields are assigned to:
    - Devices
    - Virtual Machines (if VM syncing is enabled)

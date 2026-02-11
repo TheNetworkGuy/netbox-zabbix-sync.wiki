@@ -47,6 +47,21 @@ The user/token must be able to:
 
 ---
 
+## Prepare Netbox
+
+Before running the script, you must create **two custom fields in NetBox**.  
+These fields are required for syncing to work correctly.
+
+1. Go to **Customization → Custom Fields** in NetBox.
+2. Create the two required custom fields as described in the **NetBox Preparation** section of the documentation.
+3. Ensure the fields are assigned to:
+   - Devices
+   - Virtual Machines (if VM syncing is enabled)
+
+Without these custom fields, the script will not be able to properly identify and manage synced objects in Zabbix.
+
+---
+
 ## Option A — Run with Docker (Recommended)
 
 ```bash
@@ -79,13 +94,6 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-**Windows (PowerShell)**
-
-```powershell
-python -m venv venv
-venv\Scripts\Activate.ps1
-```
-
 ### 3. Install dependencies
 
 ```bash
@@ -94,24 +102,12 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-**Linux/macOS**
-
 ```bash
 export NETBOX_URL=https://netbox.example.com
 export NETBOX_TOKEN=your_netbox_token
 export ZABBIX_URL=https://zabbix.example.com
 export ZABBIX_USERNAME=api_user
 export ZABBIX_PASSWORD=api_password
-```
-
-**Windows (PowerShell)**
-
-```powershell
-$env:NETBOX_URL="https://netbox.example.com"
-$env:NETBOX_TOKEN="your_netbox_token"
-$env:ZABBIX_URL="https://zabbix.example.com"
-$env:ZABBIX_USERNAME="api_user"
-$env:ZABBIX_PASSWORD="api_password"
 ```
 
 ### 5. Run the script
@@ -124,3 +120,5 @@ python netbox_zabbix_sync.py
 
 - The script connects to NetBox and retrieves objects based on your configuration.
 - It connects to Zabbix and creates or updates matching hosts.
+
+Obviously there are many different options to adjust. However most default settings will do fine

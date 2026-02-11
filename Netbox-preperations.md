@@ -7,6 +7,8 @@ The sync script depends on certain custom fields being present in NetBox. These 
 
 Create the following custom fields in **NetBox → Customization → Custom Fields**
 
+#### Devices
+
 #### `zabbix_hostid`
 
 - **Type:** Integer  
@@ -31,9 +33,7 @@ This field is used to specify the default Zabbix template for devices of a given
 
 #### VM's
 
-After creating the custom fields:
-
-If you plan to sync **Virtual Machines**, also assign the `zabbix_id` custom field to **Virtual Machine** objects.
+If you plan to sync **Virtual Machines**, also assign the `zabbix_id` custom field to **Virtual Machine** objects. Provisioning of templates to VM's is only supported using config context.
 
 ---
 

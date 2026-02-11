@@ -1,3 +1,5 @@
+# Hostgroups
+
 # Devices
 
 # Virtual machines

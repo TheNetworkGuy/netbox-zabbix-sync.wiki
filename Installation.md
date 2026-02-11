@@ -81,5 +81,7 @@ the following environment variable to the path of your CA bundle file:
 export REQUESTS_CA_BUNDLE=/path/to/your/ca-bundle.crt
 ```
 
-# Configuration
+
+**Configuration**
+
 After installing the script you can start and run with the default settings. If you want to have more control over all of the features then this information is provided over at the [configuration](configuration) page.

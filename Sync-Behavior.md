@@ -573,7 +573,7 @@ environment. For example, you could:
 - Set the custom context on a device role
 - Set the custom context on a site or region
 
-##### Agent interface configuration example
+## Agent interface configuration example
 
 ```json
 {
@@ -584,7 +584,7 @@ environment. For example, you could:
 }
 ```
 
-##### SNMPv2 interface configuration example
+## SNMPv2 interface configuration example
 
 ```json
 {
@@ -600,7 +600,7 @@ environment. For example, you could:
 }
 ```
 
-##### SNMPv3 interface configuration example
+## SNMPv3 interface configuration example
 
 ```json
 {

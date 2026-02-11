@@ -29,17 +29,15 @@ This field is used to store the Zabbix host ID on NetBox devices.
 
 This field is used to specify the default Zabbix template for devices of a given type. There is also a possibility to use config context for template data. We recommend (especially for starters) to use the custom field.
 
----
-
 #### VM's
 
 If you plan to sync **Virtual Machines**, also assign the `zabbix_id` custom field to **Virtual Machine** objects. Provisioning of templates to VM's is only supported using config context.
 
 ---
 
-## Optional: Custom Links
+## Custom Links
 
-To improve user experience, you can add custom links that redirect from a NetBox device to its corresponding Zabbix host details. These links can contain some interesting Jinja2 logic which we can utilize. This means that the link will only be available on devices which are actually synced to Zabbix. Devices such as patch panels will not have a link, avoiding confusion in the GUI.
+To improve user experience, you can add custom links that redirect from a NetBox device to its corresponding Zabbix host details. These links can contain some interesting Jinja2 logic which can be utilized. This means that the link will only be available on devices which are actually synced to Zabbix. Devices such as patch panels will not have a link, avoiding confusion in the GUI.
 
 Example custom links:
 

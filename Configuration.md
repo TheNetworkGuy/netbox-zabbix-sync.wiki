@@ -9,7 +9,7 @@ cp config.py.example config.py
 
 # Configuration options
 
-| Setting                            |    Category   |   Type  |  Default  |  Description  |
+| Setting                            |    Category   |   Type  | Default |   Description                                                |
 | -------------                      | ------------- | --------| --------- | ------------- |
 | templates_config_context           | Template logic  | Boolean | False     |Use config context as template source instead of a custom field|
 | templates_config_context_overrule  | Template logic | Boolean | False     |Use custom fields as template source. If a template is referenced in the config context then it will overwrite the custom field template|

@@ -51,6 +51,6 @@ If you just want to get it running quickly, head over to:
 
 For detailed installation options, see:
 
-- Installation
-- Configuration
-- NetBox Preparation
+- Installation(Installation)
+- Configuration(Configuration)
+- NetBox Preparation(Netbox-preperations)

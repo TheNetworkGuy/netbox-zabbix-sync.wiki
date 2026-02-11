@@ -121,4 +121,4 @@ python netbox_zabbix_sync.py
 - The script connects to NetBox and retrieves objects based on your configuration.
 - It connects to Zabbix and creates or updates matching hosts.
 
-Obviously there are many different options to adjust. However most default settings will do fine
+Obviously there are many different options to adjust. However most default settings will work fine for now.

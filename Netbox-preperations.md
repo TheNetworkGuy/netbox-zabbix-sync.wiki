@@ -15,7 +15,7 @@ Create the following custom fields in **NetBox → Customization → Custom Fiel
 - **Default:** null  
 - **Object:** `dcim > device`  
 
-This field is used to store the Zabbix host ID on NetBox devices. While not strictly required for the initial sync, it allows the script to match NetBox devices with their corresponding Zabbix host and avoid duplicate creation on subsequent runs.
+This field is used to store the Zabbix host ID on NetBox devices.
 
 #### `zabbix_template`
 
@@ -25,7 +25,7 @@ This field is used to store the Zabbix host ID on NetBox devices. While not stri
 - **Default:** null  
 - **Object:** `dcim > device_type`  
 
-This field is used to specify the default Zabbix template for devices of a given type. If you use config context for templates instead, this field is optional.
+This field is used to specify the default Zabbix template for devices of a given type. There is also a possibility to use config context for template data. We recommend (especially for starters) to use the custom field.
 
 ---
 

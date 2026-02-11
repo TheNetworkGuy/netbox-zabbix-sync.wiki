@@ -1,10 +1,4 @@
 # NetBox Preparation
-
-This page describes all of the NetBox-specific configuration required before running the `netbox-zabbix-sync` script.  
-It covers creating custom fields, assigning them to the proper object types, and optional enhancements to improve the sync experience.
-
----
-
 ## Custom Fields
 
 The sync script depends on certain custom fields being present in NetBox. These fields allow the script to assign and track Zabbix host information on the corresponding NetBox objects. :contentReference[oaicite:0]{index=0}

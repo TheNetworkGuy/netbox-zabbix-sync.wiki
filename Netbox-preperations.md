@@ -1,11 +1,11 @@
 # NetBox Preparation
 ## Custom Fields
 
-The sync script depends on certain custom fields being present in NetBox. These fields allow the script to assign and track Zabbix host information on the corresponding NetBox objects. :contentReference[oaicite:0]{index=0}
+The sync script depends on certain custom fields being present in NetBox. These fields allow the script to assign and track Zabbix host information on the corresponding NetBox objects.
 
 ### Required Custom Fields
 
-Create the following custom fields in **NetBox → Customization → Custom Fields**:
+Create the following custom fields in **NetBox → Customization → Custom Fields**
 
 #### `zabbix_hostid`
 
@@ -15,7 +15,7 @@ Create the following custom fields in **NetBox → Customization → Custom Fiel
 - **Default:** null  
 - **Object:** `dcim > device`  
 
-This field is used to store the Zabbix host ID on NetBox devices. While not strictly required for the initial sync, it allows the script to match NetBox devices with their corresponding Zabbix host and avoid duplicate creation on subsequent runs. :contentReference[oaicite:1]{index=1}
+This field is used to store the Zabbix host ID on NetBox devices. While not strictly required for the initial sync, it allows the script to match NetBox devices with their corresponding Zabbix host and avoid duplicate creation on subsequent runs.
 
 #### `zabbix_template`
 
@@ -25,28 +25,28 @@ This field is used to store the Zabbix host ID on NetBox devices. While not stri
 - **Default:** null  
 - **Object:** `dcim > device_type`  
 
-This field is used to specify the default Zabbix template for devices of a given type. If you use config context for templates instead, this field is optional. :contentReference[oaicite:2]{index=2}
+This field is used to specify the default Zabbix template for devices of a given type. If you use config context for templates instead, this field is optional.
 
 ---
 
-## Assign Custom Fields to Objects
+#### VM's
 
 After creating the custom fields:
 
-1. Ensure `zabbix_hostid` is assigned to **Device** objects.
-2. Ensure `zabbix_template` is assigned to **Device Type** objects.
-3. If you plan to sync **Virtual Machines**, also assign a `zabbix_id`-like custom field to **Virtual Machine** objects. :contentReference[oaicite:3]{index=3}
-
-Assigning these fields makes them visible on the NetBox UI and accessible through the API, which the sync script uses to read and write values.
+If you plan to sync **Virtual Machines**, also assign the `zabbix_id` custom field to **Virtual Machine** objects.
 
 ---
 
 ## Optional: Custom Links
 
-To improve user experience, you can add custom links that redirect from a NetBox device to its corresponding Zabbix host details.
+To improve user experience, you can add custom links that redirect from a NetBox device to its corresponding Zabbix host details. These links can contain some interesting Jinja2 logic which we can utilize. This means that the link will only be available on devices which are actually synced to Zabbix. Devices such as patch panels will not have a link, avoiding confusion in the GUI.
 
-Example custom link:
+Example custom links:
 
-- **Name:** zabbix_latestData  
-- **Text:** Show host in Zabbix  
-- **URL:**  
+- **Name:** zabbix_latestdata  
+- **Text:** {% if object.cf["zabbix_hostid"] %}Show host in Zabbix{% endif %}
+- **URL:**  http://myzabbixserver.local/zabbix.php?action=latest.view&hostids[]={{ object.cf["zabbix_hostid"] }}
+
+- **Name:** zabbix_problem
+- **Text:** {% if object.cf["zabbix_hostid"] %}Show problems in Zabbix{% endif %}
+- **URL:**  http://myzabbixserver.local/zabbix.php?action=problem.view&filter_set=1&hostids%5B0%5D={{ object.cf["zabbix_hostid"] }}

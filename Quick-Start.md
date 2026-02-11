@@ -56,7 +56,7 @@ docker run \
   -e ZABBIX_URL=https://zabbix.example.com \
   -e ZABBIX_USERNAME=api_user \
   -e ZABBIX_PASSWORD=api_password \
-  ghcr.io/thenetworkguy/netbox-zabbix-sync:latest
+  ghcr.io/thenetworkguy/netbox-zabbix-sync:latest```
 
 ## Option B — Run with Python
 

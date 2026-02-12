@@ -35,7 +35,7 @@ To run this project, you need:
 
 If you just want to get it running quickly, head over to:
 
- **[Quick Start](Quick-Start)**
+ **[Getting started](Quick-Start)**
 
 For detailed installation options, see:
 

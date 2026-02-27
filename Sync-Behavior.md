@@ -178,6 +178,28 @@ To enable this functionality, enable the following setting in your configuration
 Keep in mind that enabling this option will increase the number of API calls to your NetBox instance, 
 this might impact performance on large syncs.
 
+# Zabbix host description
+You can set the description of a host on multiple ways. We offer a couple of defaults but the user is free to change it to something for their own environment or even a different value for a specific Netbox object.
+
+The first way of setting a description is by configuring the "description" string in the configuration.
+1. "Static" (default) will resolve in a static string with no dynamic properties: "Host added by NetBox sync script.".
+2. "Dynamic" will resolve 2 dynamic flags and will show the following output: "Host by owner {owner} added by NetBox sync script on {datetime}."
+3. Custom: You can type any string in the description field and it will be used for the host description. You can use dynamic flags which are listed down below.
+4. Config context: you can set a custom description on a per-object bases in Netbox. This will override the description value which is configured as global configuration.
+```json
+{
+    "zabbix": {
+        "description": "This is the host description"
+    }
+}
+```
+
+Currently the only flags which are supported are:
+| Flag | Description | Example |
+|------|-------------|---------|
+| {owner} | Resolves to the owner attribute on a Netbox object. Only works for Netbox 4.5 and above | Sysadmins |
+| {datetime}| Resolves to the current datetime that the Zabbix host has been created. Format can be adjusted by the description_dt_format option | 2026-02-01 14:00:00 |
+
 # Device and VM status
 
 By setting a status on a NetBox device or VM you determine how the host is added (or

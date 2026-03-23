@@ -40,7 +40,7 @@ to be applied to the site name hostgroup and cascaded to any child hostgroups.
 
 ## Layout
 
-The default hostgroup layout is "site/manufacturer/device_role". You can change
+The default hostgroup layout is "site/manufacturer/role". You can change
 this behaviour with the hostgroup_format variable. The following values can be
 used:
 
@@ -123,11 +123,11 @@ For example, consider the following scenario with 2 devices, both the same
 device type and site. One of them is linked to a tenant, the other one does not
 have a relationship with a tenant.
 
-- Device_role: PDU
+- Role: PDU
 - Site: HQ-AMS
 
 ```
-hostgroup_format = "site/tenant/device_role"
+hostgroup_format = "site/tenant/role"
 ```
 
 When running the script like above, the following hostgroup (HG) will be

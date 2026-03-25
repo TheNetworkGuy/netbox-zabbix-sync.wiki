@@ -18,6 +18,7 @@ cp config.py.example config.py
 | description | Zabbix host description | string | "static" | Sets the description type in Zabbix. |
 | description_dt_format | Zabbix host description | string | "%Y-%m-%d %H:%M:%S" | Sets the datetime format of the {datetime} flag for the description configuration |
 | clustering | Device | Boolean | False | Set the use of clustering devices |
+| extended_virtual_chassis | Device | Boolean | False | extend virtual chassis information |
 |create_hostgroups| Hostgroups | Boolean | True | Creates missing hostgroups in Zabbix. Requires hostgroup permissions in Zabbix|
 |create_journal|Journal|Boolean|False|Enables the script to create journals in Netbox that show basic operations|
 |sync_vms|VM|Boolean|False|Enables the sync of VM's on top of devices|

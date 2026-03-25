@@ -647,3 +647,44 @@ since the data in NetBox is plain-text.
 > Not all SNMP data is required for a working configuration.
 > [The following parameters are allowed](https://www.zabbix.com/documentation/current/manual/api/reference/hostinterface/object#details_tag "The following parameters are allowed") but
 > are not all required, depending on your environment.
+
+## IPMI interface configuration example
+> [!WARNING]
+> This feature is currently in development and not yet available
+
+```json
+{
+    "zabbix": {
+        "interface_port": 623,
+        "interface_type": 3,
+        "ipmi": {
+            "username": "{$IPMI.USERNAME}",
+            "password": "{$IPMI.PASSWORD}",
+            "authtype": "MD5",
+            "privilege": "operator"
+        }
+    }
+}
+```
+
+You can use usermacros for the username and password, this is more secure as you can use Zabbix global vault or secret macros.
+
+Allowed authtypes:
+- default
+- none
+- MD2
+- MD5
+- straight
+- OEM
+- RMCP+
+
+Allowed privileges:
+- callback
+- user
+- operator
+- admin
+- OEM
+
+> [!NOTE]
+> Only username and password are required for a working configuration.
+> Authtype and privilege are optional parameters, depending on your environment and devices.

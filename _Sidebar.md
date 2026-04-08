@@ -15,3 +15,6 @@
 ## Synchronization
 
 - [Sync Behavior](Sync-Behavior)
+
+## Experimental Features
+- [Experimental Features](Experimental-Features)

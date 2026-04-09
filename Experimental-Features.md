@@ -181,8 +181,16 @@ The verbose sync log will show you how the macro was calculated and synced to th
 
 This is just a simple example of using Jinja to extend the possibilities of the sync, there is a lot more that is now possible.
 In addition to the [builtin filters](https://jinja.palletsprojects.com/en/stable/templates/#list-of-builtin-filters), we've added the [j2ipaddr filters](https://github.com/baldoarturo/j2ipaddr/tree/main) as well, allowing you to transform IP address information.
-We're also adding some custom filters for regex operations and the aforementioned `strftime` filter. More will follow in the future!
 
+We've also added some custom filters, more will follow in the future!
+
+| Custom Filter | Description | Parameters |
+|---|---|---|
+| `dict_keys()` | Filters specific keys from a list of dictionaries. | keys := List of keys |
+| `json_path()` | Filters data using [JSONPath](https://jg-rp.github.io/python-jsonpath/syntax/) | path := JSONPath string |
+| `regex_search()` | Searches for [regex](https://docs.python.org/3/library/re.html#regular-expression-syntax) matches, think of grep. | find := Regexp |
+| `regex_replace()` | Search and replace based on [regex](https://docs.python.org/3/library/re.html#regular-expression-syntax). | find := Regexp, replace := String |
+| `strftime()` | Formats time [strings](https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior). | fmt := Data format string |
 
 
 

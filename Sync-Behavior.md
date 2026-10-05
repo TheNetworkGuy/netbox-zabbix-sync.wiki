@@ -771,7 +771,7 @@ This way, the proxy will contact the agent on it's localhost address.
 When [[Jinja2|Experimental-Features#config-context-rendering]] rendering support (experimental) has been enabled for config context, you can use advanced logic to setup your interface configurations.
 
 This even allows for monitoring devices or VMs without a primary IP address set (e.g. dynamic IP).
-When `prefer_dns` has been set to `True`, and your VMs don't have a primary IP you could use this config context to allow monitoring based on a rendered DNS name based on the VM name:
+As an example, for hosts that don't have a primary IP set you could use this config context to allow monitoring based on a rendered DNS name based on the VM name:
 
 ```json
 {
@@ -780,4 +780,6 @@ When `prefer_dns` has been set to `True`, and your VMs don't have a primary IP y
     }
 }
 ```
+
+
 

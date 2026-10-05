@@ -698,15 +698,16 @@ Allowed privileges:
 > [!WARNING]
 > This feature is currently in development and not yet available
 
-NetBox allows you to assign an out-of-band IP address to devices (currently not supported on VMs).
-If you'd like to sync these as addition Zabbix interfaces, you can now do so.
-In order to do this, set `oob_sync` to `true` in your configuration file and create config context to setup your OOB interfaces:
+NetBox allows you to assign an [out-of-band IP address](https://netboxlabs.com/docs/netbox/models/dcim/device/#out-of-band-oob-ip-address) to devices (currently not supported on VMs).
+If you'd like to sync these as additional Zabbix interfaces, you can now do so.
+In order to do this, set `oob_sync` to `True` in your configuration file and create config context to setup your OOB interfaces:
 
 ```json
 {
     "zabbix": {
         "oob_interface_port": 623,
         "oob_interface_type": "ipmi"
+    }
 }
 ```
 
@@ -739,9 +740,13 @@ Here is an example of config context describing a primary interface with a Zabbi
 }
 ```
 
-## Use DNS instead of IP.
+## Syncing DNS names
 > [!WARNING]
 > This feature is currently in development and not yet available
+
+If `extended_ips` is enabled in the configuration, we will sync the configured [DNS names](https://netboxlabs.com/docs/netbox/models/ipam/ipaddress/#dns-name) to the interfaces (works for both primary IP and OOB IP).
+When you prefer to use DNS over the IP address in Zabbix, set `prefer_dns` to `True` in your configuration file. This will use the DNS name if available or fallback to IP if it is not.
+
 
 
 

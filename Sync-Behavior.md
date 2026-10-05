@@ -563,10 +563,10 @@ over any site configuration.
 If the custom fields have no value but the proxy or proxy group is configured in config context,
 that setting will be used.
 
-# Set interface parameters within NetBox
+# Set Interface parameters within NetBox
 
-When adding a new device, you can set the interface type with custom context. By
-default, the following configuration is applied when no config context is
+When adding a new device or VM, you can set the type of the primary ip interface with custom context. 
+By default, the following configuration is applied when no config context is
 provided:
 
 - SNMPv2
@@ -589,30 +589,32 @@ To configure the interface parameters you'll need to use custom context. Custom
 context was used to make this script as customizable as possible for each
 environment. For example, you could:
 
-- Set the custom context directly on a device
-- Set the custom context on a tag, which you would add to a device (for
+- Set the config context directly on a device
+- Set the configcontext on a tag, which you would add to a device (for
   instance, SNMPv3)
-- Set the custom context on a device role
-- Set the custom context on a site or region
+- Set the config context on a device role
+- Set the config context on a site or region
 
 ## Agent interface configuration example
+Configures a default Zabbix agent interface on the host.
 
 ```json
 {
     "zabbix": {
-        "interface_port": 1500,
-        "interface_type": 1
+        "interface_port": 10050,
+        "interface_type": "agent"
     }
 }
 ```
 
 ## SNMPv2 interface configuration example
+Configures a SNMPv2 interface on the host. See [API reference](https://www.zabbix.com/documentation/current/en/manual/api/reference/hostinterface/object#details) for details on the used values.
 
 ```json
 {
     "zabbix": {
         "interface_port": 161,
-        "interface_type": 2,
+        "interface_type": "snmp",
         "snmp": {
             "bulk": 1,
             "community": "SecretCommunity",
@@ -623,12 +625,13 @@ environment. For example, you could:
 ```
 
 ## SNMPv3 interface configuration example
+Configures a SNMPv3 interface on the host. See [API reference](https://www.zabbix.com/documentation/current/en/manual/api/reference/hostinterface/object#details) for details on the used values.
 
 ```json
 {
     "zabbix": {
-        "interface_port": 1610,
-        "interface_type": 2,
+        "interface_port": 161,
+        "interface_type": "snmp",
         "snmp": {
             "authpassphrase": "SecretAuth",
             "bulk": 1,
@@ -640,7 +643,7 @@ environment. For example, you could:
 }
 ```
 
-I would recommend using usermacros for sensitive data such as community strings
+We would recommend using usermacros for sensitive data such as community strings
 since the data in NetBox is plain-text.
 
 > [!NOTE]
@@ -652,11 +655,13 @@ since the data in NetBox is plain-text.
 > [!WARNING]
 > This feature is currently in development and not yet available
 
+Configures an IPMI interface on the host. See [API reference](https://www.zabbix.com/documentation/current/en/manual/api/reference/hostinterface/object#details) for details on the used values.
+
 ```json
 {
     "zabbix": {
         "interface_port": 623,
-        "interface_type": 3,
+        "interface_type": "ipmi",
         "ipmi": {
             "username": "{$IPMI.USERNAME}",
             "password": "{$IPMI.PASSWORD}",
@@ -688,3 +693,55 @@ Allowed privileges:
 > [!NOTE]
 > Only username and password are required for a working configuration.
 > Authtype and privilege are optional parameters, depending on your environment and devices.
+
+## Out-of-band interfaces
+> [!WARNING]
+> This feature is currently in development and not yet available
+
+NetBox allows you to assign an out-of-band IP address to devices (currently not supported on VMs).
+If you'd like to sync these as addition Zabbix interfaces, you can now do so.
+In order to do this, set `oob_sync` to `true` in your configuration file and create config context to setup your OOB interfaces:
+
+```json
+{
+    "zabbix": {
+        "oob_interface_port": 623,
+        "oob_interface_type": "ipmi"
+}
+```
+
+Although you can any interface type as the OOB interface, the primary and OOB interfaces will need to be different types.
+For example, you could use the following combinations on a device:
+
+* primary: agent, oob: snmp
+* primary: agent, oob: ipmi
+* primary: snmp, oob: ipmi
+
+Having interfaces of the same type is not supported and will result in an error during sync!
+
+### Example setup
+Here is an example of config context describing a primary interface with a Zabbix agent and a Out-Of-Band interface with IPMI:
+
+```json
+{
+    "zabbix": {
+        "interface_port": 10050,
+        "interface_type": "agent"
+        "oob_interface_port": 623,
+        "oob_interface_type": "ipmi",
+        "ipmi": {
+            "username": "{$IPMI.USERNAME}",
+            "password": "{$IPMI.PASSWORD}",
+            "authtype": "MD5",
+            "privilege": "operator"
+        }
+    }
+}
+```
+
+## Use DNS instead of IP.
+> [!WARNING]
+> This feature is currently in development and not yet available
+
+
+

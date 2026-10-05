@@ -747,6 +747,37 @@ Here is an example of config context describing a primary interface with a Zabbi
 If `extended_ips` is enabled in the configuration, we will sync the configured [DNS names](https://netboxlabs.com/docs/netbox/models/ipam/ipaddress/#dns-name) to the interfaces (works for both primary IP and OOB IP).
 When you prefer to use DNS over the IP address in Zabbix, set `prefer_dns` to `True` in your configuration file. This will use the DNS name if available or fallback to IP if it is not.
 
+## Advanced interface configuration
+> [!WARNING]
+> This feature is currently in development and not yet available
 
+You can override the ip address or dns names for (OOB) interfaces from config context if needed.
+This allow you to, for instance, set the IP and DNS for a Zabbix proxy to localhost:
 
+```json
+{
+    "zabbix": {
+        "proxy": "yourawesomeproxy.local",
+        "interface_ip": "127.0.0.1:,
+        "interface_dns": "localhost",
+        "interface_port": 10050,
+        "interface_type": "agent"
+    }
+}
+```
+
+This way, the proxy will contact the agent on it's localhost address.
+
+When [[Jinja2|Experimental-Features#config-context-rendering]] rendering support (experimental) has been enabled for config context, you can use advanced logic to setup your interface configurations.
+
+This even allows for monitoring devices or VMs without a primary IP address set (e.g. dynamic IP).
+When `prefer_dns` has been set to `True`, and your VMs don't have a primary IP you could use this config context to allow monitoring based on a rendered DNS name based on the VM name:
+
+```json
+{
+    "zabbix": {
+        "interface_dns": "{{ data['name'] | lower() }}.mydomain.com"
+    }
+}
+```
 

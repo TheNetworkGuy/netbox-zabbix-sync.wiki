@@ -767,10 +767,11 @@ This allow you to, for instance, set the IP and DNS for a Zabbix proxy to localh
 ```
 
 This way, the proxy will contact the agent on it's localhost address.
+For OOB interfaces, you can use `oob_interface_ip` and/or `oob_interface_dns` respectively.
 
-When [[Jinja2|Experimental-Features#config-context-rendering]] rendering support (experimental) has been enabled for config context, you can use advanced logic to setup your interface configurations.
+When [[Jinja2|Experimental-Features#config-context-rendering]] rendering support (experimental) has been enabled for config context, you can use advanced logic to setup your interface IP/DNS configurations.
 
-This even allows for monitoring devices or VMs without a primary IP address set (e.g. dynamic IP).
+This even allows for monitoring devices or VMs without an IP address set, e.g. a device with a dynamic IP and dyndns.
 As an example, for hosts that don't have a primary IP set you could use this config context to allow monitoring based on a rendered DNS name based on the VM name:
 
 ```json

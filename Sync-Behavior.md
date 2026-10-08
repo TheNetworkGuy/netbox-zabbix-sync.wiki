@@ -4,6 +4,43 @@ This page explains how each part of a Zabbix host is built from NetBox data, and
 
 Many features read the `zabbix` key in NetBox [config context](https://netboxlabs.com/docs/netbox/features/context-data/). Because config context can be assigned to sites, regions, roles, platforms, tags and more, you can set things like the interface type or proxy for whole groups of devices at once.
 
+# How a sync works
+
+Each run reads the selected devices and VMs from NetBox and handles them one by one. The link between a NetBox object and its Zabbix host is the host ID stored in the [`zabbix_hostid`](Netbox-preperations#zabbix_hostid) custom field.
+
+For each object, the script:
+
+1. Deletes the Zabbix host if the object has a [removal status](#device-and-vm-status), and stops there.
+2. Determines the IP address, templates and hostgroups. If one of them is missing, the object is skipped with a warning.
+3. Creates the host in Zabbix if the object has no host ID yet, and stores the new ID in NetBox.
+4. Otherwise, compares the existing Zabbix host with NetBox and updates everything that differs: name, hostgroups, status, IPMI settings, proxy, inventory, usermacros, tags, interfaces and templates.
+
+An error on one object is logged and the sync continues with the next one. Run the script with `-v` to see every change, or `-vv` to see why an object is skipped.
+
+Some situations need attention:
+
+- **The host name already exists in Zabbix**, but the NetBox object has no host ID. The script does not take over existing hosts, and logs an error. To link them, enter the Zabbix host ID in the custom field by hand.
+- **The host was deleted in Zabbix by hand**, but NetBox still has its ID. The script logs an error. Clear the custom field to let the script create a new host.
+- **The object was deleted in NetBox**, or no longer matches the [filter](#filtering). The script only handles the objects it reads from NetBox, so the Zabbix host is left alone. Set a removal status in NetBox and run a sync before deleting the object.
+
+# Filtering
+
+`nb_device_filter` and `nb_vm_filter` select which objects are synced. They are passed to the NetBox API as [filters](https://netboxlabs.com/docs/netbox/reference/filtering/), so any filter that the NetBox API supports for devices or VMs can be used. The default, `{"name__n": "null"}`, selects every object that has a name.
+
+```python
+# Only devices with the tag "zabbix"
+nb_device_filter = {"tag": "zabbix"}
+
+# Devices in site HQ-AMS or HQ-FRA
+nb_device_filter = {"site": ["HQ-AMS", "HQ-FRA"]}
+
+# Devices in site HQ-AMS with the tag zabbix, except PDUs and console servers
+nb_device_filter = {"site": "HQ-AMS", "tag": "zabbix", "role__n": ["PDU", "console-server"]}
+
+# No filter
+nb_device_filter = {}
+```
+
 # Device and VM status
 
 The NetBox status of a device or VM decides what happens to its Zabbix host:
@@ -191,6 +228,18 @@ templates_config_context_overrule = True
 ```
 
 Keep in mind that config context is merged from all contexts that apply to a device. If a template is set in a context with a broad scope, such as a site or region, it overrules the custom field for every device in that scope.
+
+# Clustering
+
+NetBox [virtual chassis](https://netboxlabs.com/docs/netbox/models/dcim/virtualchassis/) group several devices, such as stacked switches or a firewall cluster, that are managed as one. By default, every member device becomes its own Zabbix host. With `clustering = True`, the whole virtual chassis becomes a single Zabbix host instead:
+
+- The **master** device of the virtual chassis is synced, using the **name of the virtual chassis** as the host name. Its IP address, templates and other settings are used for the host.
+- The other members are skipped.
+- A virtual chassis without a master is skipped with a warning. Set the master in NetBox.
+
+When the master changes, for example after a failover, the new master has no host ID yet. If exactly one other member still holds a host ID, the new master takes it over and keeps the existing Zabbix host and its history. If more than one member holds an ID, nothing is transferred and a warning is logged. The removal status of a member that is not the master never deletes the cluster host.
+
+By default, only basic virtual chassis data such as the name is available for inventory, tag and usermacro maps. With `extended_virtual_chassis = True`, all virtual chassis properties and its members are fetched as well, at the cost of extra API calls.
 
 # Set Interface parameters within NetBox
 
@@ -664,6 +713,12 @@ The following flags can be used in the description:
 
 If a description contains an unknown flag, the static description is used instead and a warning is logged.
 
+The description is only set when the host is created. Changing the setting or the config context does not change the description of existing hosts.
+
+# Journal entries
+
+With `create_journal = True`, the script adds a [journal entry](https://netboxlabs.com/docs/netbox/features/journaling/) to the NetBox object whenever it changes the Zabbix host: when the host is created, updated or deleted, when an interface is changed, and when a cluster host is taken over. This lets users see what happened in Zabbix without leaving NetBox. The NetBox account needs permission to add journal entries.
+
 # Extended site properties
 
 By default, NetBox only returns the following site properties for a device or VM:
@@ -678,3 +733,7 @@ By default, NetBox only returns the following site properties for a device or VM
 With `extended_site_properties = True`, the script fetches all site properties, such as the latitude, longitude and custom fields. You can then use them in inventory, tag and usermacro maps, for example `site/latitude`. It is also required to read [proxy custom fields](#custom-field) from the site.
 
 Keep in mind that this option increases the number of API calls to NetBox, which can slow down large syncs. `extended_virtual_chassis` and `extended_ips` work in the same way for virtual chassis and IP addresses.
+
+# Host names with special characters
+
+Zabbix only allows letters, numbers, spaces, dots, dashes and underscores in host names. If a NetBox name contains German umlauts (`ä`, `ö`, `ü`), `ß` or Cyrillic characters, the script uses `NETBOX_ID<id>` as the technical host name, for example `NETBOX_ID42`, and sets the NetBox name as the visible name of the host.

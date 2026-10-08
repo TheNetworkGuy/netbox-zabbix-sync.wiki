@@ -1,6 +1,7 @@
 # Experimental features
 > [!CAUTION]
 > These features are considered highly experimental and might break things in unexpected ways.
+
 These experimental features are to be considered as a technology preview. Please be aware of the following when enabling these features:
 
 - The feature implementation is possibly subject to change between releases as we are still settling on the final design.
@@ -8,15 +9,23 @@ These experimental features are to be considered as a technology preview. Please
 - The feature might have unexpected consequences if enabled as it has not been fully tested.
 - Do *NOT* run these features in production (unless you like to live dangerously).
 
-As always, feel free to submit an issue when running into issues while testing these new features.
+When an experimental feature is enabled, the script logs a warning at the start of every run.
+
+As always, feel free to [submit an issue](https://github.com/TheNetworkGuy/netbox-zabbix-sync/issues) when running into problems while testing these features.
 
 ## Config Context Rendering
->[!WARNING]
-> This feature is currently only available in the development branch and is under active development.
+> [!NOTE]
+> Added in v4.1. This feature is under active development.
 
-We've been working on adding support for Jinja2 in the NetBox config context, this will allow you to transform data in the config context before it is used in the sync process.
+With `render_config_context = True`, the `zabbix` key of the NetBox config context is rendered as a [Jinja2](https://jinja.palletsprojects.com/en/stable/templates/) template before it is used. This lets you build config context values from the data of the device or VM, and transform them with filters.
 
-Consider the following demo NetBox device (these details can be found by running the script in debug mode):
+```python
+render_config_context = True
+```
+
+Only the `zabbix` key is rendered, and all settings that read config context use the rendered result, such as templates, interfaces, usermacros, tags and the description. If rendering fails, or the result is not valid JSON, the host is skipped and the error is logged.
+
+Consider the following demo NetBox device. Run the script with `-vv` to see this data for your own devices:
 ```
 {
     "id": 3,
@@ -153,15 +162,15 @@ Consider the following demo NetBox device (these details can be found by running
     "module_bay_count": 0,
     "inventory_item_count": 0
 }
-``` 
-This data is parsed to the Jinja2 renderer as a dictionay called `data`.
-
-Now, let's assume we need to put the `last_updated` in the usermacro {$NB.LAST.UPDATE}. 
-However, we will need to have the macro in unix timestamp to allow for comparison to other time based items in our triggers.
-
-We can do this by adding the following Config Context and enabling `render_config_context` in config.py:
-
 ```
+
+This data, without the `config_context` key, is passed to the template as a dictionary called `data`. The [extended data options](Configuration#extra-netbox-data), such as `extended_site_properties`, add more data to it.
+
+Now, let's assume we need to put `last_updated` in the usermacro `{$NB.LAST.UPDATE}`, as a Unix timestamp so triggers can compare it with other time based items.
+
+We can do this by adding the following config context, with `render_config_context` enabled:
+
+```json
 {
     "zabbix": {
         "usermacros": {
@@ -173,16 +182,19 @@ We can do this by adding the following Config Context and enabling `render_confi
     }
 }
 ```
-The verbose sync log will show you how the macro was calculated and synced to the Zabbix host:
+The verbose sync log (`-v`) shows how the macro was calculated and synced to the Zabbix host:
 
 ```
 2026-04-08 15:55:51,380 - NetBox-Zabbix-sync - INFO - Host ACME-UT210-HV01: updated with data {'macros': [{'macro': '{$NB.LAST.UPDATE}', 'value': '1775649343', 'type': '0', 'description': ''}]}.
 ```
 
-This is just a simple example of using Jinja to extend the possibilities of the sync, there is a lot more that is now possible.
-In addition to the [builtin filters](https://jinja.palletsprojects.com/en/stable/templates/#list-of-builtin-filters), we've added the [j2ipaddr filters](https://github.com/baldoarturo/j2ipaddr/tree/main) as well, allowing you to transform IP address information.
+This is just a simple example. See [Advanced interface configuration](Sync-Behavior#advanced-interface-configuration) for another one.
 
-We've also added some custom filters, more will follow in the future!
+## Filters
+
+In addition to the [built-in filters](https://jinja.palletsprojects.com/en/stable/templates/#list-of-builtin-filters), the [j2ipaddr filters](https://github.com/baldoarturo/j2ipaddr/tree/main) are available to transform IP address information.
+
+We've also added some custom filters, and more will follow in the future:
 
 | Custom Filter | Description | Parameters |
 |---|---|---|
@@ -190,10 +202,4 @@ We've also added some custom filters, more will follow in the future!
 | `json_path()` | Filters data using [JSONPath](https://jg-rp.github.io/python-jsonpath/syntax/) | path := JSONPath string |
 | `regex_search()` | Searches for [regex](https://docs.python.org/3/library/re.html#regular-expression-syntax) matches, think of grep. | find := Regexp |
 | `regex_replace()` | Search and replace based on [regex](https://docs.python.org/3/library/re.html#regular-expression-syntax). | find := Regexp, replace := String |
-| `strftime()` | Formats time [strings](https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior). | fmt := Data format string |
-
-
-
-
-
-
+| `strftime()` | Formats a date and time string with a [format](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes). The time zone is dropped before formatting, so `%s` uses the local time zone of the machine running the sync. | fmt := Date format string. Default: `%Y-%m-%d %H:%M:%S` |

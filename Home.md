@@ -1,44 +1,46 @@
 # NetBox ↔ Zabbix Sync
 
-NetBox ↔ Zabbix Sync is a synchronization script that keeps devices and virtual machines in **Zabbix** aligned with their source of truth in **NetBox**.
+NetBox ↔ Zabbix Sync keeps the hosts in **Zabbix** aligned with the devices and virtual machines in **NetBox**, so NetBox stays the single source of truth.
 
-The script queries NetBox for devices and/or virtual machines and ensures corresponding hosts exist and are updated in Zabbix. It can create, update, and maintain host configuration based on structured data stored in NetBox.
+Each run reads devices (and optionally virtual machines) from NetBox and creates, updates, disables or deletes the matching Zabbix hosts. It then writes the Zabbix host ID back to NetBox to keep both sides linked.
 
 ---
 
-## What This Script Does
+## Features
 
-- Syncs **Devices** from NetBox to Zabbix
-- Syncs **Virtual Machines** from NetBox to Zabbix
-- Creates hosts if they do not exist
-- Updates existing hosts when data changes
-- Applies host groups based on logic and configuration
-- Uses API-based authentication for both platforms
-- Supports Docker and native Python execution
+- Syncs NetBox **devices** and, optionally, **virtual machines** to Zabbix hosts
+- Creates, updates, disables and deletes hosts based on the NetBox status
+- Builds **hostgroups** from NetBox data such as site, region, role, tenant or custom fields, and creates missing hostgroups
+- Links **templates** from a device type custom field or from config context
+- Configures the host **interface** (Zabbix agent, SNMPv1/v2c/v3, IPMI or JMX) from config context, with an optional extra out-of-band interface
+- Assigns **proxies** and **proxy groups**
+- Syncs **inventory**, **tags** and **usermacros** from NetBox fields and config context
+- Treats virtual chassis as a single Zabbix host (**clustering**), including failover
+- Writes **journal entries** in NetBox for every change
+- Runs as a Docker container, as a command-line tool, or as a Python package inside your own code
 
 ---
 
 ## Requirements
 
-To run this project, you need:
+- A **NetBox** instance and an API token with write access
+- A **Zabbix** server running a [supported release](https://www.zabbix.com/life_cycle_and_release_policy), and an API token or user
+- **Python 3.12** or later, unless you use the Docker image
 
-- A working **NetBox** instance
-- A working **Zabbix** instance
-- API access to both platforms
-- A valid NetBox API token
-- A valid Zabbix user or API token
-- Python 3.9+ (if not using Docker)
+Some features need a recent NetBox release: v2 API tokens and the `{owner}` description flag need NetBox 4.5 or later.
 
 ---
 
-## Getting Started
+## Getting started
 
-If you just want to get it running quickly, head over to:
+To get a first sync running, follow the **[Quick Start](Quick-Start)**.
 
- **[Getting started](Quick-Start)**
+For everything else:
 
-For detailed installation options, see:
-
-- [Installation](Installation)
-- [Configuration](Configuration)
-- [NetBox Preparation](Netbox-preperations)
+| Page | Contents |
+| ---- | -------- |
+| [Installation](Installation) | Docker, Python package and source installs, environment variables, command-line flags |
+| [Preparation](Netbox-preperations) | Required custom fields, API permissions, custom links |
+| [Configuration](Configuration) | Every setting, and how config file, environment variables and flags combine |
+| [Sync Behavior](Sync-Behavior) | How each feature works and how to configure it in NetBox |
+| [Experimental Features](Experimental-Features) | Technology previews such as Jinja2 config context rendering |

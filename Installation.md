@@ -51,7 +51,11 @@ The image contains a copy of `config.py.example` as its configuration. To use yo
 docker run --rm -v $(pwd)/config.py:/opt/netbox-zabbix/config.py ...
 ```
 
-Settings can also be passed as `NBZX_` [environment variables](Configuration#environment-variables).
+Settings can also be passed as `NBZX_` [environment variables](Configuration#environment-variables). Boolean settings accept `true` or `false`:
+
+```sh
+docker run --rm -e NBZX_SYNC_VMS=true -e NBZX_CLUSTERING=false ...
+```
 
 ## Command-line flags
 
@@ -175,7 +179,7 @@ export ZABBIX_HOST="https://zabbix.local"
 export ZABBIX_TOKEN="othersecrettoken"
 ```
 
-Settings from `config.py` can also be set through environment variables with the `NBZX_` prefix. See [Configuration](Configuration#environment-variables).
+Settings from `config.py` can also be set through environment variables with the `NBZX_` prefix, for example `NBZX_SYNC_VMS=true`. Boolean settings accept `true`/`false`, `1`/`0`, `yes`/`no` and `on`/`off`. See [Configuration](Configuration#environment-variables).
 
 ---
 

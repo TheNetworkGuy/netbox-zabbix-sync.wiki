@@ -142,9 +142,24 @@ These settings make the script fetch more data from NetBox for use in inventory,
 
 Any setting can also be set with an environment variable: add the prefix `NBZX_` to the setting name in capitals. For example, `NBZX_HOSTGROUP_FORMAT=site/role` sets `hostgroup_format`. Environment variables take priority over `config.py`.
 
+Environment variables are read as text. For settings with a boolean default, the following values are converted, ignoring case and surrounding spaces:
+
+| Value | Result |
+| ----- | ------ |
+| `true`, `1`, `yes`, `on` | `True` |
+| `false`, `0`, `no`, `off` | `False` |
+
+```sh
+export NBZX_SYNC_VMS=true
+export NBZX_CLUSTERING=false
+```
+
+Any other value is kept as text. This is how settings that accept both a boolean and text are set: `NBZX_USERMACRO_SYNC=full`, or `NBZX_PROXY_CF=zabbix_proxy` for a custom field name. *Changed in v4.1*
+
 > [!WARNING]
-> Environment variables are always read as text, so they only work as expected for text settings.
-> - A boolean setting is **enabled by any value**, including `False`, `false` and `0`. To disable a boolean, leave the variable unset, or use the `--no-` [command-line flag](Installation#configuration-overrides).
+> - In versions before v4.1, a boolean setting was **enabled by any value**, including `False`, `false` and `0`. On those versions, leave the variable unset or use the `--no-` [command-line flag](Installation#configuration-overrides) to disable a boolean.
+> - A value that is not in the table above still enables a boolean setting, because any text counts as enabled. For example, `NBZX_CLUSTERING=disabled` turns clustering on.
+> - Values of text settings are never converted. `NBZX_TAG_NAME=false` sets the tag name to the text `false`, and `NBZX_LOG_FILE=false` logs to a file named `false`. To disable file logging, use `log_file = False` in `config.py` or the `--no-log-file` flag.
 > - Lists and dictionaries, such as filters and maps, cannot be set this way. Use `config.py` instead.
 
 The connection details (`NETBOX_HOST`, `ZABBIX_TOKEN` and so on) are separate environment variables without the prefix. See [Installation](Installation#environment-variables).

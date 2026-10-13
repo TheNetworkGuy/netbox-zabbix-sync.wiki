@@ -61,6 +61,7 @@ By default only devices are synced. To also sync virtual machines:
 
 1. Assign the [`zabbix_hostid`](Netbox-preperations#zabbix_hostid) custom field (or the field set in `device_cf`) to **Virtual machine** objects in NetBox.
 2. Set `sync_vms = True` in `config.py`.
+3. Optional: If you *only* want to sync Virtual Machines, set `sync_devices` to `False`.
 
 Virtual machines differ from devices in a few ways:
 

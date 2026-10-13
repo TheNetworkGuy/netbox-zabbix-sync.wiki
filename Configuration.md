@@ -32,6 +32,7 @@ Every setting below can be set in `config.py`. The links in the descriptions lea
 | ------- | ---- | ------- | ----------- |
 | `device_cf` | String | `"zabbix_hostid"` | Custom field on devices and VMs that stores the Zabbix host ID. See [Preparation](Netbox-preperations#zabbix_hostid) |
 | `nb_device_filter` | Dict | `{"name__n": "null"}` | [NetBox API filter](https://netboxlabs.com/docs/netbox/reference/filtering/) that selects the devices to sync. The default selects all devices with a name. See [Filtering](Sync-Behavior#filtering) |
+| `sync_devices` | Boolean | `True` | Sync devices by default, set to `False` to skip device syncing. See [Virtual machines](Sync-Behavior#virtual-machines) _Only available in development version_|
 | `sync_vms` | Boolean | `False` | Also sync virtual machines. See [Virtual machines](Sync-Behavior#virtual-machines) |
 | `nb_vm_filter` | Dict | `{"name__n": "null"}` | NetBox API filter that selects the virtual machines to sync |
 | `zabbix_device_removal` | List | `["Decommissioning", "Inventory"]` | NetBox statuses that delete the host from Zabbix. See [Device and VM status](Sync-Behavior#device-and-vm-status) |

@@ -1,4 +1,4 @@
-# Sync Behavior
+# Introduction to Sync Behavior
 
 This page explains how each part of a Zabbix host is built from NetBox data, and how to control it. For a list of all settings, see [Configuration](Configuration).
 

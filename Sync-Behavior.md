@@ -399,6 +399,35 @@ The `snmp` and `ipmi` settings in config context are shared by both interfaces. 
 }
 ```
 
+## Ignoring an IP address for monitoring
+
+> [!NOTE]
+> Added in develop
+
+If needed, config context can be used to ignore the primary or Out-Of-Band IP address for syncing to Zabbix.
+To do this, set the interface type to `none` or `0`.
+
+Ignore primary IP:
+```json
+{
+    "zabbix": {
+        "interface_type": "none",
+    }
+}
+```
+
+Ignore OOB IP:
+```json
+{
+    "zabbix": {
+        "oob_interface_type": "none",
+    }
+}
+```
+
+Keep in mind that you'll always need at least on or the other for a device to be synced to Zabbix.
+
+
 ## IP address selection
 
 > [!NOTE]

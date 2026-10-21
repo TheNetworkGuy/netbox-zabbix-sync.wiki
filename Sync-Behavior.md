@@ -461,7 +461,7 @@ When a device or VM has both an IPv4 and an IPv6 primary address, `preferred_ip`
 > [!NOTE]
 > Added in v4.1.
 
-With `extended_ips = True`, the script fetches the [DNS name](https://netboxlabs.com/docs/netbox/models/ipam/ipaddress/#dns-name) of the primary and OOB IP addresses and adds it to the interfaces.
+The script fetches the [DNS name](https://netboxlabs.com/docs/netbox/models/ipam/ipaddress/#dns-name) of the primary and OOB IP addresses and adds it to the hosts interfaces if available. You can also set or overrride a DNS name through [config context](#advanced-interface-configuration).
 
 Zabbix connects to the IP address by default. Set `prefer_dns = True` to connect to the DNS name instead, when one is known. Hosts that have a DNS name but no IP address always use the DNS name.
 

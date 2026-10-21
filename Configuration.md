@@ -65,7 +65,7 @@ These settings make the script fetch more data from NetBox for use in inventory,
 | ------- | ---- | ------- | ----------- |
 | `extended_site_properties` | Boolean | `False` | Fetch all site properties instead of only the name, slug and description. See [Extended site properties](Sync-Behavior#extended-site-properties) |
 | `extended_virtual_chassis` | Boolean | `False` | Fetch all virtual chassis properties, including its members |
-| `extended_ips` | Boolean | `False` | Fetch all IP address properties, such as the DNS name. *Added in v4.1* |
+| `extended_ips` | Boolean | `False` | Fetch all IP address properties such as status, role, assigned interface, etc. *Added in v4.1* |
 
 ### Interfaces
 

@@ -379,6 +379,10 @@ The primary and OOB interfaces must be of different types. For example:
 
 Two interfaces of the same type result in an error, and the host is skipped. Without `oob_interface_type`, the OOB interface defaults to SNMPv2, so set it explicitly when the primary interface also uses SNMP.
 
+> [!IMPORTANT]
+> Enabling `oob_sync` for hosts that use SNMP for the primary interface will break the sync for these hosts as it will result in both interfaces trying to use SNMP.
+> To prevent this from happening, use config context to use a different interface type (e.g. IPMI) or disable OOB monitoring using `"oob_interface_type": "none"`.  
+
 The `snmp` and `ipmi` settings in config context are shared by both interfaces. This example uses a Zabbix agent on the primary IP and IPMI on the OOB IP:
 
 ```json
@@ -399,11 +403,11 @@ The `snmp` and `ipmi` settings in config context are shared by both interfaces. 
 ```
 
 > [!IMPORTANT]
-> Unassigning the OOB IP address without removing used templates will result in a situation where the script won't be able to delete the interface in Zabbix:
+> Unassigning the OOB IP address without removing the linked templates will result in a situation where the script won't be able to delete the interface in Zabbix:
 > ```
 > NetBox-Zabbix-sync - ERROR - Invalid params. Interface is linked to item "ICMP ping" on "<host>".
 > ```
-> To allow for the interface to be deleted, manually remove the template from the host before running a sync.
+> To allow for the interface to be deleted, manually remove the linked templates from the host before running a sync.
 
 ## Ignoring an IP address for monitoring
 

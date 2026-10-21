@@ -428,10 +428,14 @@ Ignore OOB IP:
 Keep in mind that you'll always need at least on or the other for a device to be synced to Zabbix.
 
 
-## IP address selection
+## Preferred IP address selection (IPv4/IPv6)
 
 > [!NOTE]
 > Added in v4.1.
+
+> [!NOTE]
+> The behaviour to prefer IPv4 over IPv6 can also be set in NetBox, changing this globally for all API/GUI clients.
+> See [the documentation](https://netboxlabs.com/docs/netbox/models/ipam/ipaddress/) for more information.
 
 When a device or VM has both an IPv4 and an IPv6 primary address, `preferred_ip` decides which one the interface uses:
 
@@ -440,6 +444,7 @@ When a device or VM has both an IPv4 and an IPv6 primary address, `preferred_ip`
 | `auto` (default) | The primary IP that NetBox reports. NetBox prefers IPv6 unless its `PREFER_IPV4` setting is enabled |
 | `ipv4` | The primary IPv4 address, or the IPv6 address if there is no IPv4 address |
 | `ipv6` | The primary IPv6 address, or the IPv4 address if there is no IPv6 address |
+
 
 ## Syncing DNS names
 

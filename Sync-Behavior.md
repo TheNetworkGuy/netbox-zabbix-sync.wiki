@@ -360,7 +360,7 @@ If they are not set, Zabbix uses the authentication type `default` and the privi
 > [!NOTE]
 > Added in v4.1. Only supported for devices.
 
-NetBox lets you assign an [out-of-band (OOB) IP address](https://netboxlabs.com/docs/netbox/models/dcim/device/#out-of-band-oob-ip-address) to devices. With `oob_sync = True`, the script adds a second Zabbix interface on that address. Configure it in config context with `oob_interface_type` and `oob_interface_port`, which work like `interface_type` and `interface_port`:
+NetBox lets you assign an [out-of-band (OOB) IP address](https://netboxlabs.com/docs/netbox/models/dcim/device/#out-of-band-oob-ip-address) to devices. With `oob_sync = True`, the script adds a Zabbix interface on that address. Configure it in config context with `oob_interface_type` and `oob_interface_port`, which work like `interface_type` and `interface_port`:
 
 ```json
 {
@@ -397,6 +397,13 @@ The `snmp` and `ipmi` settings in config context are shared by both interfaces. 
     }
 }
 ```
+
+> [!IMPORTANT]
+> Unassigning the OOB IP address without removing used templates will result in a situation where the script won't be able to delete the interface in Zabbix:
+> ```
+> NetBox-Zabbix-sync - ERROR - Invalid params. Interface is linked to item "ICMP ping" on "<host>".
+> ```
+> To allow for the interface to be deleted, manually remove the template from the host before running a sync.
 
 ## Ignoring an IP address for monitoring
 

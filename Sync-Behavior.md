@@ -240,13 +240,12 @@ NetBox [virtual chassis](https://netboxlabs.com/docs/netbox/models/dcim/virtualc
 
 When the master changes, for example after a failover, the new master has no host ID yet. If exactly one other member still holds a host ID, the new master takes it over and keeps the existing Zabbix host and its history. If more than one member holds an ID, nothing is transferred and a warning is logged. The removal status of a member that is not the master never deletes the cluster host.
 
-By default, only basic virtual chassis data such as the name is available for inventory, tag and usermacro maps. With `extended_virtual_chassis = True`, all virtual chassis properties and its members are fetched as well, at the cost of extra API calls.
+By default, only basic virtual chassis data such as the name is available for inventory, tag and usermacro mappings. With `extended_virtual_chassis = True`, all virtual chassis properties and its members are fetched as well, at the cost of extra API calls.
 
 # Set Interface parameters within NetBox
 
-Every Zabbix host gets one interface on the primary IP address of the device or VM. Hosts without a primary IP address (or a [DNS name](#syncing-dns-names)) are skipped.
-
-Without config context, the following interface is used:
+Every Zabbix host gets at least one interface to allow for monitoring. Hosts without an IP address or a [DNS name](#syncing-dns-names) are skipped.
+Without config context overrides, the following interface configuration is used:
 
 | | Devices | Virtual machines |
 | --- | --- | --- |
@@ -254,7 +253,7 @@ Without config context, the following interface is used:
 | Port | 161 | 10050 |
 | Details | Bulk requests enabled, community `{$SNMP_COMMUNITY}` | |
 
-To use a different interface, set `interface_type` and optionally `interface_port` in config context. The type can be `agent`, `snmp`, `ipmi` or `jmx`, or the Zabbix type number (1 to 4). Without a port, the default port of the type is used: 10050 for agent, 161 for SNMP, 623 for IPMI and 12345 for JMX.
+To use a different interface, set `interface_type` and optionally `interface_port` in config context. The type can be `agent`, `snmp`, `ipmi`, `jmx` or `none` You can also use the Zabbix type number from the API docs (0 to 4). Without a port, the default port of the type is used: 10050 for agent, 161 for SNMP, 623 for IPMI and 12345 for JMX.
 
 Config context lets you choose the interface per group of devices. For example, you could:
 
@@ -263,7 +262,7 @@ Config context lets you choose the interface per group of devices. For example, 
 - Set the config context on a tag, which you then add to devices (for instance, an `snmpv3` tag)
 - Set the config context directly on a device
 
-The script manages all interfaces of the host. Interfaces added to the host by hand in Zabbix are removed.
+This script manages all interfaces of the host. Interfaces added to the host manually will be removed.
 
 > [!IMPORTANT]
 > Zabbix does not allow changing the type of an interface that is used by template items. Changing the interface type in NetBox for an existing host is therefore not supported, and results in an error:

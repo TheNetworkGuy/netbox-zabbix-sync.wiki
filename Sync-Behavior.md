@@ -55,13 +55,14 @@ Change the lists in `config.py` to match your own workflow. The values are the s
 
 When a host is deleted, the script also clears the [`zabbix_hostid`](Netbox-preperations#zabbix_hostid) custom field in NetBox.
 
-# Virtual machines
+# Virtual Machines
 
 By default only devices are synced. To also sync virtual machines:
 
 1. Assign the [`zabbix_hostid`](Netbox-preperations#zabbix_hostid) custom field (or the field set in `device_cf`) to **Virtual machine** objects in NetBox.
 2. Set `sync_vms = True` in `config.py`.
-3. Optional: If you *only* want to sync Virtual Machines, set `sync_devices` to `False`.
+3. Set up config context as a source for [templates](#template-source).
+4. Optional: If you *only* want to sync Virtual Machines, set `sync_devices` to `False`.
 
 Virtual machines differ from devices in a few ways:
 
@@ -192,43 +193,48 @@ NetBox-Zabbix-sync - WARNING - Host ESXI1: has no valid hostgroups, Skipping thi
 
 # Template source
 
-Templates are linked by name, and every template must exist in Zabbix. If a template cannot be found, or a host has no template at all, the host is skipped.
+Templates are linked by name, and every template must exist in Zabbix. If a template cannot be found or a host has no template assigned, the host is skipped.
 
-> [!NOTE]
-> The script sets the complete list of templates on every run. Templates linked to a host by hand in Zabbix are unlinked and cleared.
+> [!IMPORTANT]
+> Templates that are linked manually to a host in Zabbix are unlinked and cleared every run.
 
-For devices, templates come from a custom field on the device type, from config context, or from both. Virtual machines always use config context.
+For devices, templates can be assigned from a custom field on the device type, from config context, or from both. 
+[Virtual Machines](#virtual-machines) _always_ use config context.
 
-**Custom field (default).** The template is read from the [`zabbix_template`](Netbox-preperations#zabbix_template) custom field on the device type. This allows one template per device type.
+## Custom field (default)
+The template is read from the [`zabbix_template`](Netbox-preperations#zabbix_template) custom field on the device type. This allows one template per device type.
 
-**Config context.** To link multiple templates, or to choose templates per site, role, tag and so on, use config context:
+## Config context
+To link multiple templates, or to choose templates per site, role, tag and so on, use config context:  
 
 ```python
 templates_config_context = True
 ```
 
-Make sure every host has at least one template in its config context, in this format:
+Make sure every host has at least one template in its config context, in this format:  
 
 ```json
 {
     "zabbix": {
         "templates": [
-            "TemplateA",
-            "TemplateB"
+            "Template A",
+            "Template B"
         ]
     }
 }
 ```
 
-A single template can also be given as a string: `"templates": "TemplateA"`.
+A single template can also be given as a string: `"templates": "Template A"`.  
 
-**Both.** To use the device type custom field by default, but use config context templates instead for devices that have them:
+## Both
+To use the device type custom field by default, but use config context templates to override them:  
 
 ```python
 templates_config_context_overrule = True
 ```
 
-Keep in mind that config context is merged from all contexts that apply to a device. If a template is set in a context with a broad scope, such as a site or region, it overrules the custom field for every device in that scope.
+>[!NOTE]
+>Keep in mind that config context is merged from all contexts that apply to a device. If a template is set in a context with a broad scope, such as a site or region, it overrules the custom field for every device in that scope.
 
 # Clustering
 

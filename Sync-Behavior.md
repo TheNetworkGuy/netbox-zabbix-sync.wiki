@@ -714,7 +714,8 @@ The Zabbix API does not return the value of secret macros, so the script cannot 
 usermacro_sync = "full"
 ```
 
-Keep in mind that NetBox shows config context, including secrets, in plain text. If secrecy is required, use [vault](https://www.zabbix.com/documentation/current/en/manual/config/macros/secret_macros#vault-secret) macros.
+> [!WARNING]
+> Keep in mind that NetBox shows config context, including secrets, in plain text. If secrecy is required, use [vault](https://www.zabbix.com/documentation/current/en/manual/config/macros/secret_macros#vault-secret) macros.
 
 ## Usermacros from NetBox fields
 
@@ -771,6 +772,10 @@ The description is only set when the host is created. Changing the setting or th
 With `create_journal = True`, the script adds a [journal entry](https://netboxlabs.com/docs/netbox/features/journaling/) to the NetBox object whenever it changes the Zabbix host: when the host is created, updated or deleted, when an interface is changed, and when a cluster host is taken over. This lets users see what happened in Zabbix without leaving NetBox. The NetBox account needs permission to add journal entries.
 
 # Extended site properties
+
+> [!WARNING]
+> _Deprecated in development_
+> This will be removed with the next release as we now allow access to all site data by default.
 
 By default, NetBox only returns the following site properties for a device or VM:
 

@@ -56,6 +56,7 @@ Every setting below can be set in `config.py`. The links in the descriptions lea
 | `create_hostgroups` | Boolean | `True` | Create missing hostgroups in Zabbix. Needs a Super admin account in Zabbix |
 | `traverse_regions` | Boolean | `False` | Use the full region path, for example `Europe/Netherlands/Amsterdam`, instead of only the assigned region |
 | `traverse_site_groups` | Boolean | `False` | Use the full site group path instead of only the assigned site group |
+| `traverse_roles` | Boolean | `False` | Use the full role path, for example `Network/Switching/Access`, instead of only the assigned role. Requires NetBox 4.3 or later |
 
 ### Extra NetBox data
 

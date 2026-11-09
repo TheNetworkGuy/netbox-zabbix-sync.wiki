@@ -104,7 +104,7 @@ The following fields are available:
 
 | Field | Description |
 | ----- | ----------- |
-| `role` | Role of the device or VM |
+| `role` | Role of the device or VM. See [Group traversal](#group-traversal) |
 | `site` | Site name |
 | `region` | Region of the site. See [Group traversal](#group-traversal) |
 | `site_group` | Site group of the site. See [Group traversal](#group-traversal) |
@@ -143,6 +143,11 @@ All hostgroups generated with this layout start with `MyDevices`.
 ### Group traversal
 
 By default, `region` is only the region the site is directly assigned to. With `traverse_regions = True`, the full region path is used instead, for example `Europe/Germany/Berlin` instead of `Berlin`. `traverse_site_groups` does the same for site groups.
+
+`traverse_roles` does the same for the role of a device or VM. For example, the role `Access` with parent role `Switching`, which in turn has parent role `Network`, becomes `Network/Switching/Access` instead of `Access`.
+
+> [!NOTE]
+> Nested roles were added in NetBox 4.3. On older NetBox versions roles have no parents, so `traverse_roles` has no effect.
 
 ### Custom fields
 
@@ -190,6 +195,39 @@ hostgroup_format = "mycustomfieldname"
 NetBox-Zabbix-sync - WARNING - Host ESXI1: Generating hostgroup name for 'mycustomfieldname' failed. This is most likely due to fields that have no value.
 NetBox-Zabbix-sync - WARNING - Host ESXI1: has no valid hostgroups, Skipping this host...
 ```
+
+## Hostgroups from config context
+
+Besides the layout in `hostgroup_format` or `vm_hostgroup_format`, you can add hostgroups per host with the `hostgroup` key in config context. This lets you place a selection of hosts, for instance everything with a certain tag or role, in extra hostgroups.
+
+The value is a layout, or a list of layouts, in the same format as `hostgroup_format`. All [fields](#layout), [fixed text](#fixed-text), [group traversal](#group-traversal) and [custom fields](#custom-fields) work the same way:
+
+```json
+{
+    "zabbix": {
+        "hostgroup": [
+            "'Customers'/tenant",
+            "'Backup'/site"
+        ]
+    }
+}
+```
+
+A device with the tenant `Fork Industries` in the site `HQ-AMS` that also matches the default layout `site/manufacturer/role` is placed in these hostgroups:
+
+- `HQ-AMS/Cisco/Switch` (from `hostgroup_format`)
+- `Customers/Fork Industries` (from config context)
+- `Backup/HQ-AMS` (from config context)
+
+A single layout can also be set as a string, for example `"hostgroup": "'Backup'/site"`.
+
+Hostgroups from config context are always added to the hostgroups from `hostgroup_format`; they do not replace them. Duplicate hostgroups are removed.
+
+> [!NOTE]
+> Unlike `hostgroup_format`, layouts in config context are not checked when the sync starts. If a layout contains an unknown field, an error is logged and that host is skipped.
+
+> [!TIP]
+> NetBox merges config context from all contexts that apply to a host, but a list is replaced as a whole by a context with a higher weight, not combined. If several contexts set `hostgroup`, only the list from the context with the highest weight is used.
 
 # Template source
 

@@ -190,6 +190,50 @@ The verbose sync log (`-v`) shows how the macro was calculated and synced to the
 
 This is just a simple example. See [Advanced interface configuration](Sync-Behavior#advanced-interface-configuration) for another one.
 
+### Fetching other NetBox objects
+> [!NOTE]
+> Added in v4.2. This is an advanced option on top of an experimental feature.
+
+`data` only holds the device or VM itself, plus the objects nested in its API response. To use objects that have no direct relation to the device or VM, the template also gets `nb`: the [pynetbox](https://pynetbox.readthedocs.io/en/latest/) API connection the script uses to talk to NetBox. With it, the template can query any object in NetBox. This is especially useful for objects provided by plugins, since these are never part of the device or VM data.
+
+Endpoints follow the API URL path, with underscores in place of hyphens:
+
+| Objects | Template expression | API URL |
+|---|---|---|
+| Devices | `nb.dcim.devices` | `/api/dcim/devices/` |
+| IP addresses | `nb.ipam.ip_addresses` | `/api/ipam/ip-addresses/` |
+| Plugin objects | `nb.plugins.example_plugin.example_objects` | `/api/plugins/example-plugin/example-objects/` |
+
+On an endpoint, `filter()` takes the same filters as the API, such as `device_id`, `site` or `cf_<custom field>`, and returns all matching objects. Combine it with the [built-in filters](https://jinja.palletsprojects.com/en/stable/templates/#list-of-builtin-filters) to pick the value you need, for example:
+
+| Built-in filter | Use |
+|---|---|
+| [`map()`](https://jinja.palletsprojects.com/en/stable/templates/#jinja-filters.map) | Read a field of every object, such as `map(attribute='name')`. |
+| [`first`](https://jinja.palletsprojects.com/en/stable/templates/#jinja-filters.first) | Take the first value. |
+| [`join()`](https://jinja.palletsprojects.com/en/stable/templates/#jinja-filters.join) | Combine a list into one string. |
+| [`default()`](https://jinja.palletsprojects.com/en/stable/templates/#jinja-filters.default) | Fall back to a value when nothing matched. |
+
+For example, assume a plugin `example_plugin` that stores `example_objects` linked to a device. This config context puts the name of the object that belongs to the device in a usermacro, and the names of all its objects in another:
+
+```json
+{
+    "zabbix": {
+        "usermacros": {
+            "{$EXAMPLE.OBJECT}": "{{ nb.plugins.example_plugin.example_objects.filter(device_id=data['id']) | map(attribute='name') | first | default('none') }}",
+            "{$EXAMPLE.OBJECTS}": "{{ nb.plugins.example_plugin.example_objects.filter(device_id=data['id']) | map(attribute='name') | join(', ') }}"
+        }
+    }
+}
+```
+
+Keep the following in mind:
+
+- Use single quotes inside the Jinja2 expression. The config context is JSON, so double quotes would end the string.
+- Prefer `filter()` over `get()`. `get()` fails when more than one object matches.
+- Read the field with `map()` before `first`, as in the example. `first | attr()` fails when nothing matches, and the host is skipped.
+- Every expression is a request to the NetBox API, for every host, on every run. Many lookups on many hosts slow down the sync.
+- The NetBox account needs **View** [permission](Netbox-preperations#netbox) on the objects you query.
+
 ## Filters
 
 In addition to the [built-in filters](https://jinja.palletsprojects.com/en/stable/templates/#list-of-builtin-filters), the [j2ipaddr filters](https://github.com/baldoarturo/j2ipaddr/tree/main) are available to transform IP address information.

@@ -54,7 +54,7 @@ This field is not needed if you take templates from config context instead (`tem
 
 The NetBox API token must have write access enabled. The account needs:
 
-- **View** permission on the synced devices and virtual machines, and on the related objects the script reads: device types, sites, regions, site groups, tenants, clusters and custom fields. With `extended_virtual_chassis` or `extended_ips` enabled, it also needs to view virtual chassis or IP addresses.
+- **View** permission on the synced devices and virtual machines, and on the related objects the script reads: device types, sites, regions, site groups, tenants, clusters and custom fields. With `extended_virtual_chassis` or `extended_ips` enabled, it also needs to view virtual chassis or IP addresses. Config context templates that [fetch other NetBox objects](Experimental-Features#fetching-other-netbox-objects) need to view those objects as well.
 - **Change** permission on devices and virtual machines, to write the Zabbix host ID.
 - **Add** permission on journal entries, if `create_journal` is enabled.
 

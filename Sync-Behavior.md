@@ -284,7 +284,27 @@ NetBox [virtual chassis](https://netboxlabs.com/docs/netbox/models/dcim/virtualc
 
 When the master changes, for example after a failover, the new master has no host ID yet. If exactly one other member still holds a host ID, the new master takes it over and keeps the existing Zabbix host and its history. If more than one member holds an ID, nothing is transferred and a warning is logged. The removal status of a member that is not the master never deletes the cluster host.
 
-By default, only basic virtual chassis data such as the name is available for inventory, tag and usermacro mappings. With `extended_virtual_chassis = True`, all virtual chassis properties and its members are fetched as well, at the cost of extra API calls.
+## Override cluster behavior
+
+>[!NOTE]
+>This feature is currently only available in the development branch and will be merged with next release.
+
+You can override the global `clustering` configuration setting through config context, this allows you to change the sync scripts behavior without running a separate sync.
+
+For instance, if you've enabled clustering globally in `config.py`, you can disable this behavior for specific devices by assigning the following config context:
+
+```json
+{
+    "zabbix": {
+        "clustering": False
+    }
+}
+```
+
+Of course, you could also disable clustering globally and target specific systems with config context set to `True` where needed.
+
+## Extended Virtual Chassis information
+By default, only basic virtual chassis data such as the name is available for inventory, tag and usermacro mappings. With `extended_virtual_chassis = True` set in `config.py`, all virtual chassis properties and its members are fetched as well, at the cost of extra API calls. Use debug (`-vv`) output to inspect the returned information that can be used in the various mappings.
 
 # Set Interface parameters within NetBox
 

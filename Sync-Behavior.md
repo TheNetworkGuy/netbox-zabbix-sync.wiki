@@ -850,4 +850,4 @@ Keep in mind that this option increases the number of API calls to NetBox, which
 
 # Host names with special characters
 
-Zabbix only allows letters, numbers, spaces, dots, dashes and underscores in host names. If a NetBox name contains German umlauts (`ä`, `ö`, `ü`), `ß` or Cyrillic characters, the script uses `NETBOX_ID<id>` as the technical host name, for example `NETBOX_ID42`, and sets the NetBox name as the visible name of the host.
+Zabbix only allows letters, numbers, spaces, dots, dashes and underscores in host names. If a NetBox name contains unsupported characters, the script uses `NETBOX_ID<id>` as the technical host name, for example `NETBOX_ID42`, and sets the NetBox name as the visible name of the host.

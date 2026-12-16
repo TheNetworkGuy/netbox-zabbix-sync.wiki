@@ -829,25 +829,6 @@ The description is only set when the host is created. Changing the setting or th
 
 With `create_journal = True`, the script adds a [journal entry](https://netboxlabs.com/docs/netbox/features/journaling/) to the NetBox object whenever it changes the Zabbix host: when the host is created, updated or deleted, when an interface is changed, and when a cluster host is taken over. This lets users see what happened in Zabbix without leaving NetBox. The NetBox account needs permission to add journal entries.
 
-# Extended site properties
-
-> [!WARNING]
-> _Deprecated in development_
-> This will be removed with the next release as we now allow access to all site data by default.
-
-By default, NetBox only returns the following site properties for a device or VM:
-
-- id
-- (API) url
-- display name
-- name
-- slug
-- description
-
-With `extended_site_properties = True`, the script fetches all site properties, such as the latitude, longitude and custom fields. You can then use them in inventory, tag and usermacro maps, for example `site/latitude`. It is also required to read [proxy custom fields](#custom-field) from the site.
-
-Keep in mind that this option increases the number of API calls to NetBox, which can slow down large syncs. `extended_virtual_chassis` and `extended_ips` work in the same way for virtual chassis and IP addresses.
-
 # Host names with special characters
 
 Zabbix only allows letters, numbers, spaces, dots, dashes and underscores in host names. If a NetBox name contains unsupported characters, the script uses `NETBOX_ID<id>` as the technical host name, for example `NETBOX_ID42`, and sets the NetBox name as the visible name of the host.
